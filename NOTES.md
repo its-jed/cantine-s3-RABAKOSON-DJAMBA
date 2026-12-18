@@ -4,10 +4,11 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RABAKOSON Jedidia Harentsoa | ETU004895 | its-jed |
+| Étudiant B | DJAMBA Joshua | ETU004704 | djambajoshua |
 
 Adresse du dépôt public : 
+https://github.com/its-jed/cantine-s3-RABAKOSON-DJAMBA.git 
 
 ---
 

@@ -26,39 +26,89 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
 
-    $client = $donnees['client'] ?? '';
+    $client = trim($donnees['client'] ?? '');
     $menu = $donnees['menu'] ?? '';
     $couverts = $donnees['couverts'] ?? '';
     $date_debut = $donnees['date_debut'] ?? '';
     $date_fin = $donnees['date_fin'] ?? '';
     $date_jour = $donnees['date_jour'] ?? '';
 
-    $sql = "INSERT INTO reservations 
-        (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-        VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)";
+    $message = null;
+    $type = 'success';
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':client' => $client,
-        ':menu' => $menu,
-        ':couverts' => $couverts,
-        ':date_debut' => $date_debut,
-        ':date_fin' => $date_fin,
-        ':montant' => 0,
-        ':statut' => 'confirmee',
-        ':date_reservation' => $date_jour
-    ]);
+// R1
+    if(strlen($client) < 1 || strlen($client) > 40) {
+        $message = ' R1 : Nom Invalide ';
+        $type = 'erreur';
+    }
+
+    if (filter_var($couverts, FILTER_VALIDATE_INT) === false || (int)$couverts < 1 || (int)$couverts > 50) {
+        $message = ' R1 : Couvert Invalide ';
+        $type = 'erreur';
+    }
+
+    $stmt = $pdo->prepare("SELECT code FROM menus WHERE code = :code");
+    $stmt->execute([':code' => $menu]);
+    $ligne = $stmt->fetch();
+
+    if(!$ligne) {
+        $message = ' R1 : Menu inconnu ';
+        $type = 'erreur';
+    }
+
+// R2
+    $d1 = DateTime::createFromFormat('!Y-m-d', $date_debut);
+    $d2 = DateTime::createFromFormat('!Y-m-d', $date_fin);
+
+    $debutValide = $d1 !== false && $d1->format('Y-m-d') === $date_debut;
+    $finValide = $d2 !== false && $d2->format('Y-m-d') === $date_fin;
+
+    if (!$debutValide || !$finValide) {
+        $message = 'R2 : Date invalide';
+        $type = 'erreur';
+    } else {
+        $ecart = (int) $d1->diff($d2)->format('%r%a');
+
+        if ($ecart < 0) {
+            $message = 'R2 : La date de fin est avant la date de debut';
+            $type = 'erreur';
+        }
+        elseif ($ecart + 1 > 5) {
+            $message = 'R2 : La durée maximale est de 5 jours';
+            $type = 'erreur';
+        }
+    }
+
+
+    if($message == null) {
+        $sql = "INSERT INTO reservations 
+            (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+            VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':client' => $client,
+            ':menu' => $menu,
+            ':couverts' => $couverts,
+            ':date_debut' => $date_debut,
+            ':date_fin' => $date_fin,
+            ':montant' => 0,
+            ':statut' => 'confirmee',
+            ':date_reservation' => $date_jour
+        ]);
+    }
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Reservation success',        // texte affiché en haut de page
-        'type' => 'succes',       // 'succes' ou 'erreur'
+        'message' => $message,        // texte affiché en haut de page
+        'type' => $type,       // 'succes' ou 'erreur'
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
     ]);
 
 });
+
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::set('flight.debug', true); 
