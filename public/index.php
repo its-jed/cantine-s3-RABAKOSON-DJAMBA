@@ -150,6 +150,43 @@ Flight::route('POST /reserver', function () {
 });
 
 
+Flight::route('POST /annuler/@id', function () {
+    $date_jour = $_POST['date_jour'];
+
+    $stmt = $pdo->prepare("SELECT date_debut FROM reservations WHERE id = :id");
+    $stmt->execute([':id' => $id]);
+    $date_debut = $stmt->fetchColumn();
+
+    $d1 = new DateTime($date_jour);
+    $d2 = new DateTime($date_debut);
+    $ecart = (int) $d1->diff($d2)->format('%r%a');
+
+    $message = '';
+
+
+    if($ecart < 0) {
+        $message = " R8 : Reservation en cours ";
+    } else {
+        if($ecart >= 7) {
+            $remboursement = 100;
+        } elseif($ecart >= 3) {
+            $remboursement = 50;
+        } else {
+            $remboursement = 0;
+        }
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,        // texte affiché en haut de page
+        'type' => $type,       // 'succes' ou 'erreur'
+        'saisie' => [],           // valeurs à remettre dans le formulaire
+        'dateJour' => '2026-03-02',
+    ]);
+});
+
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::set('flight.debug', true); 
 
