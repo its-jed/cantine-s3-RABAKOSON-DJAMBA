@@ -14,7 +14,8 @@ Une ligne par demande.
 | N°  | Date       | Outil    | Demande (résumé)                     | Réponse : gardée, modifiée ou rejetée (pourquoi)       | Vérification faite   | Hash du commit |
 | --- | ---------- | -------- | ------------------------------------ | ------------------------------------------------------ | -------------------- | -------------- |
 | 1   | 2026-12-18 | Chat-gpt | Insert and prepared statement syntax | Demo of what a complete statement and insert look like | Tested for T1 insert | 46db782        |
-| 2   | 2026-12-18 | Chat-gpt | Loop verification                    | Sql request format                                     | Tested for T3        |                |
+| 2   | 2026-12-18 | Chat-gpt | Loop verification                    | Sql request format                                     | Tested for T3        | 50970c6        |
+| 3   | 2026-12-18 | Chat-gpt | Function logic                       | Breakdown of how the function should be formtted       | Tested for T6        |                |
 
 ## Bilan personnel
 

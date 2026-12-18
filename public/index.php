@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../src/Functions.php';
 
 use App\Database;
 
@@ -36,8 +37,8 @@ Flight::route('POST /reserver', function () {
     $message = null;
     $type = 'success';
 
-// R1
-    if(strlen($client) < 1 || strlen($client) > 40) {
+    // R1
+    if (strlen($client) < 1 || strlen($client) > 40) {
         $message = ' R1 : Nom Invalide ';
         $type = 'erreur';
     }
@@ -51,12 +52,12 @@ Flight::route('POST /reserver', function () {
     $stmt->execute([':code' => $menu]);
     $ligne = $stmt->fetch();
 
-    if(!$ligne) {
+    if (!$ligne) {
         $message = ' R1 : Menu inconnu ';
         $type = 'erreur';
     }
 
-// R2
+    // R2
     $d1 = DateTime::createFromFormat('!Y-m-d', $date_debut);
     $d2 = DateTime::createFromFormat('!Y-m-d', $date_fin);
 
@@ -72,58 +73,66 @@ Flight::route('POST /reserver', function () {
         if ($ecart < 0) {
             $message = 'R2 : La date de fin est avant la date de debut';
             $type = 'erreur';
-        }
-        elseif ($ecart + 1 > 5) {
+        } elseif ($ecart + 1 > 5) {
             $message = 'R2 : La durée maximale est de 5 jours';
             $type = 'erreur';
         }
     }
 
-// T3 check for date intime 
+    // T3 check for date intime 
 
     $a = new DateTime($date_debut);
     $b = new DateTime($date_jour);
-    $diff = (int) $b->diff($a) ->format('%r%a');
+    $diff = (int) $b->diff($a)->format('%r%a');
 
-    if($diff < 2){
+    if ($diff < 2) {
         $message = "R3 : Trop tard";
         $type = "erreur";
     }
 
     $sqlDailyMeals = "SELECT COALESCE(SUM(couverts),0) FROM reservations WHERE statut = 'confirmee' AND date_debut <= :jour AND date_fin >= :jour";
 
-    $available = true; 
-    $mealAvailStmt = $pdo->prepare($sqlDailyMeals); 
-    
-    $tempDay = new DateTime($date_debut); 
+    $available = true;
+    $mealAvailStmt = $pdo->prepare($sqlDailyMeals);
+
+    $tempDay = new DateTime($date_debut);
     $last_day = new DateTime($date_fin);
 
-    while($tempDay <= $last_day){
-        if(!$available){
-            break; 
+    while ($tempDay <= $last_day) {
+        if (!$available) {
+            break;
         }
-        $dayString = $tempDay ->format('Y-m-d'); 
+        $dayString = $tempDay->format('Y-m-d');
         $mealAvailStmt->execute([
-            ':jour' => $dayString 
+            ':jour' => $dayString
         ]);
 
-        $nbMeals = $mealAvailStmt ->fetchColumn();
-        $total = $couverts + $nbMeals; 
+        $nbMeals = $mealAvailStmt->fetchColumn();
+        $total = $couverts + $nbMeals;
 
-        if($total > 120){
+        if ($total > 120) {
             $message = "R4 : Too Many meals";
             $type = "erreur";
             $available = false;
         }
 
-        $tempDay->modify('+1 day'); 
-
+        $tempDay->modify('+1 day');
     }
 
-    if($message == null) {
+    if ($message == null) {
         $sql = "INSERT INTO reservations 
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)";
+
+        $stmtMenu = $pdo->prepare("SELECT prix FROM menus WHERE code = :menu");
+        $stmtMenu->execute([
+            ':menu' => $menu
+        ]);
+
+        $foodPrice = $stmtMenu->fetchColumn();
+
+        $total = calculatTotal($couverts, $date_debut, $date_fin, $date_jour, $foodPrice); 
+
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
@@ -132,7 +141,7 @@ Flight::route('POST /reserver', function () {
             ':couverts' => $couverts,
             ':date_debut' => $date_debut,
             ':date_fin' => $date_fin,
-            ':montant' => 0,
+            ':montant' => $total,
             ':statut' => 'confirmee',
             ':date_reservation' => $date_jour
         ]);
@@ -146,12 +155,12 @@ Flight::route('POST /reserver', function () {
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
     ]);
-
 });
 
 
 Flight::route('POST /annuler/@id', function () {
     $date_jour = $_POST['date_jour'];
+    $pdo = Database::connexion();
 
     $stmt = $pdo->prepare("SELECT date_debut FROM reservations WHERE id = :id");
     $stmt->execute([':id' => $id]);
@@ -188,6 +197,6 @@ Flight::route('POST /annuler/@id', function () {
 
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
-Flight::set('flight.debug', true); 
+Flight::set('flight.debug', true);
 
 Flight::start();
