@@ -15,13 +15,14 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 14:10 | Dépôt public créé, premier commit « Projet de départ » | 66f3d53 | Page d'accueil affichée | |
 | 2026-12-18 16:02 | T2 : R1 et R2 : validation des saisies et des dates | a2dc68a | N1-01 a N1-14 | |
 | 2026-12-18 16:15 | T4 : Verification et test |  | N1-15 a N1-24 | |
-| 2026-12-18 16:20 | T6 : Route `POST /annuler/@id` et règle R8 |  | Aucun | Pas encore fini |
+| 2026-12-18 16:20 | T6 : Route `POST /annuler/@id` et règle R8 | 8805e97 | Aucun | Pas encore fini |
 
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+Probleme de gestion de temps, et sur les dates un peu confus
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+Fonctions php pour les dates,
+Filtrage d'un input
