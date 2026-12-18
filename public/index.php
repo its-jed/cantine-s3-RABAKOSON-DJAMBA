@@ -87,7 +87,7 @@ Flight::route('POST /reserver', function () {
 
     if($diff < 2){
         $message = "R3 : Trop tard";
-        $type = "error";
+        $type = "erreur";
     }
 
     $sqlDailyMeals = "SELECT COALESCE(SUM(couverts),0) FROM reservations WHERE statut = 'confirmee' AND date_debut <= :jour AND date_fin >= :jour";
@@ -112,7 +112,7 @@ Flight::route('POST /reserver', function () {
 
         if($total > 120){
             $message = "R4 : Too Many meals";
-            $type = "error";
+            $type = "erreur";
             $available = false;
         }
 

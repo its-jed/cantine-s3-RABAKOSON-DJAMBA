@@ -13,8 +13,8 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 14:10 | Dépôt public créé, premier commit « Projet de départ » | 66f3d53 | Page d'accueil affichée | |
-| | T2 : R1 et R2 : validation des saisies et des dates |  | N1-01 a N1-11 | |
-| | | | | |
+| 2026-12-18 16:02 | T2 : R1 et R2 : validation des saisies et des dates | a2dc68a | N1-01 a N1-14 | |
+| 2026-12-18 16:15 | T4 : Verification et test |  | N1-15 a N1-24 | |
 
 ## Difficultés rencontrées
 

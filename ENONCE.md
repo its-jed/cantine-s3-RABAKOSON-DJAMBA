@@ -171,7 +171,7 @@ Répondez en quelques phrases dans `NOTES.md`.
 
 | Tâche | Contenu | Responsable | Relecture croisée |
 |---|---|---|---|
-| T1 | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A | B |
+| T1 | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | B | A |
 | T2 | R1 et R2 : validation des saisies et des dates | A | B |
 | T3 | R3 et R4 : délai et disponibilité | B | A |
 | T4 | Jeux d'essai du niveau 1 : A teste le code de B, B teste le code de A. Réponses aux questions. | A et B | |

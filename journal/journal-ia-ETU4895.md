@@ -12,8 +12,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 14:45 | ChatGPT | Comment verifier si un input text contient bien des Integer | **Gardée.** Car il repond a mon probleme | | |
-| 2 | | | | | | |
+| 1 | 14:45 | ChatGPT | Comment verifier si un input text contient bien des Integer | **Gardée.** Car il repond a mon probleme | N1-04 a N1-07 | a2dc68a |
+| 2 | 15:30 | ChatGPT | Expliquer ce que les codes de dates dans NOTES.md font | **Gardée.** J'ai compris les explications | N1-11 a N1-14 | a2dc68a |
 
 ## Bilan personnel
 

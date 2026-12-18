@@ -82,6 +82,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Nos décisions
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+Les regles du niveau 1 se trouvent dans la route /reserver pour qu'ils s'executent avant de faire l'insert et apres rediriger vers accueil. Les difficultes encontrees sont: flight n'affiche pas d'erreur si on ajoute pas une ligne flight.debug dans index, verifier le contenu des dates plus complique que ce que l'on pense, probleme de syntaxe dans flight.
 
 ---
 
@@ -89,9 +90,13 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Car ces champs peuvent etre contournes en inserant directement des valeurs dans via le terminal du navigateur.
 2. 
-3. 
+3. On verifie les regles dans un ordre fixe pour pouvoir que si la derniere erreur s'affiche, l'utilisateur le corrige et ainsi si une autre erreur a occure avant, elle apparaitre, et ainsi de suite, pour pouvoir corriger les erreurs dans l'ordre.
+ex :
+| client vide ; menu classique ; couverts « abc » ; du « 2026-04-10 » au « 2026-04-10 » |
+L'erreur de couvert s'affiche. Apres correction de celle-ci, l'erreur de client s'affiche
+   
 
 ### Niveau 2
 
