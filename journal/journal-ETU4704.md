@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-| ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 2026-12-18 | T1    |                | Tested the insert and route     |                                          |
-|            |       |                |                                 |                                          |
-|            |       |                |                                 |                                          |
+| Date             | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros)       | Relecture croisée (qui a relu, remarque) |
+| ---------------- | ----- | -------------- | ------------------------------------- | ---------------------------------------- |
+| 2026-12-18       | T1    | 46db782        | Tested the insert and route completed |                                          |
+| 2026-12-18 16:05 | T3    |                | N1-15 -  N1-24                        |                                          |
+|                  |       |                |                                       |                                          |
 
 ## Difficultés rencontrées
 

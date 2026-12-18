@@ -1,4 +1,4 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU4704
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N°  | Date       | Outil    | Demande (résumé)                     | Réponse : gardée, modifiée ou rejetée (pourquoi)       | Vérification faite   | Hash du commit |
 | --- | ---------- | -------- | ------------------------------------ | ------------------------------------------------------ | -------------------- | -------------- |
-| 1   | 2026-12-18 | Chat-gpt | Insert and prepared statement syntax | Demo of what a complete statement and insert look like | Tested for T1 insert |                |
-| 2   |            |          |                                      |                                                        |                      |                |
+| 1   | 2026-12-18 | Chat-gpt | Insert and prepared statement syntax | Demo of what a complete statement and insert look like | Tested for T1 insert | 46db782        |
+| 2   | 2026-12-18 | Chat-gpt | Loop verification                    | Sql request format                                     | Tested for T3        |                |
 
 ## Bilan personnel
 

@@ -79,6 +79,46 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+// T3 check for date intime 
+
+    $a = new DateTime($date_debut);
+    $b = new DateTime($date_jour);
+    $diff = (int) $b->diff($a) ->format('%r%a');
+
+    if($diff < 2){
+        $message = "R3 : Trop tard";
+        $type = "error";
+    }
+
+    $sqlDailyMeals = "SELECT COALESCE(SUM(couverts),0) FROM reservations WHERE statut = 'confirmee' AND date_debut <= :jour AND date_fin >= :jour";
+
+    $available = true; 
+    $mealAvailStmt = $pdo->prepare($sqlDailyMeals); 
+    
+    $tempDay = new DateTime($date_debut); 
+    $last_day = new DateTime($date_fin);
+
+    while($tempDay <= $last_day){
+        if(!$available){
+            break; 
+        }
+        $dayString = $tempDay ->format('Y-m-d'); 
+        $mealAvailStmt->execute([
+            ':jour' => $dayString 
+        ]);
+
+        $nbMeals = $mealAvailStmt ->fetchColumn();
+        $total = $couverts + $nbMeals; 
+
+        if($total > 120){
+            $message = "R4 : Too Many meals";
+            $type = "error";
+            $available = false;
+        }
+
+        $tempDay->modify('+1 day'); 
+
+    }
 
     if($message == null) {
         $sql = "INSERT INTO reservations 
